@@ -4,8 +4,7 @@
 echo "Resetting number_guess database..."
 
 psql --username=freecodecamp --dbname=number_guess -c "
-TRUNCATE TABLE games RESTART IDENTITY;
-TRUNCATE TABLE users RESTART IDENTITY;
+TRUNCATE TABLE users CASCADE RESTART IDENTITY;
 "
 
 echo "Database reset complete!"
