@@ -19,7 +19,7 @@ USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$USERNAME'")
 # If user is new, display welcome message and insert into database
 if [[ -z $USER_ID ]]; then
   echo "Welcome, $USERNAME! It looks like this is your first time here."
-  $PSQL "INSERT INTO users (username) VALUES ('$USERNAME')"
+  $PSQL "INSERT INTO users (username) VALUES ('$USERNAME')" > /dev/null
   USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$USERNAME'")
 else
   # If returning user, display statistics
@@ -31,7 +31,7 @@ fi
 # Game loop - continue until the secret number is guessed
 echo "Guess the secret number between 1 and 1000:"
 while true; do
-  read GUESS
+  read GUESS || break
   
   # Validate that input is an integer
   if ! [[ $GUESS =~ ^[0-9]+$ ]]; then
@@ -50,7 +50,7 @@ while true; do
   else
     # User guessed correctly - display result and record in database
     echo "You guessed it in $GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
-    $PSQL "INSERT INTO games (user_id, guesses) VALUES ($USER_ID, $GUESSES)"
+    $PSQL "INSERT INTO games (user_id, guesses) VALUES ($USER_ID, $GUESSES)" > /dev/null
     break
   fi
 done
