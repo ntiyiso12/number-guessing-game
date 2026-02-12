@@ -34,7 +34,7 @@ while true; do
   read GUESS || break
   
   # Validate that input is an integer
-  if ! [[ $GUESS =~ ^[0-9]+$ ]]; then
+  if ! [[ $GUESS =~ ^-?[0-9]+$ ]]; then
     echo "That is not an integer, guess again:"
     continue
   fi
